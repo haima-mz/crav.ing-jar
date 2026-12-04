@@ -52,24 +52,24 @@ a {
   background: #208020;
 }
 #fh5co-featured .fh5co-grid .arrow-left:before, #fh5co-featured .fh5co-grid .arrow-left::before {
-  border-right: 15px solid #eef6ea;
+  border-right: 15px solid #e4f1dc;
 }
 @media screen and (max-width: 768px) {
   #fh5co-featured .fh5co-grid .arrow-left:before, #fh5co-featured .fh5co-grid .arrow-left::before {
-    border-bottom: 15px solid #eef6ea !important;
+    border-bottom: 15px solid #e4f1dc !important;
   }
 }
 #fh5co-featured .fh5co-grid .arrow-right:before, #fh5co-featured .fh5co-grid .arrow-right::before {
-  border-left: 15px solid #eef6ea;
+  border-left: 15px solid #e4f1dc;
 }
 @media screen and (max-width: 992px) {
   #fh5co-featured .fh5co-grid .arrow-right:before, #fh5co-featured .fh5co-grid .arrow-right::before {
-    border-right: 15px solid #eef6ea !important;
+    border-right: 15px solid #e4f1dc !important;
   }
 }
 @media screen and (max-width: 768px) {
   #fh5co-featured .fh5co-grid .arrow-right:before, #fh5co-featured .fh5co-grid .arrow-right::before {
-    border-bottom: 15px solid #eef6ea !important;
+    border-bottom: 15px solid #e4f1dc !important;
   }
 }
 #fh5co-featured .fh5co-grid > .fh5co-v-half .fh5co-text {
@@ -217,4 +217,234 @@ h1, h2, h3, h4, h5, h6 {
 #fh5co-about .fh5co-text p span.firstcharacter {
   font-family: "Fredoka", "Trebuchet MS", sans-serif;
   font-style: normal;
+}
+/* ---------- Neutral/charcoal areas -> deep logo green ---------- */
+#fh5co-about .fh5co-text,
+#fh5co-featured {
+  background-color: #14571c;
+  background-image: url(../images/wood_1.png);
+  background-blend-mode: screen;
+}
+#fh5co-featured .fh5co-grid > .fh5co-v-half .fh5co-text { background: #eef6ea; }
+
+/* readable text on the green sections */
+#fh5co-about .fh5co-text p,
+#fh5co-featured .fh5co-heading .sub-heading,
+#fh5co-featured .fh5co-heading p { color: rgba(255, 255, 255, 0.92); }
+
+
+/* =====================================================================
+   NO-WHITE PALETTE  (edit the colours here)
+   Deep green  #123d1a   menu bar, footer, headings
+   Logo green  #208020   buttons, accents
+   Logo yellow #f8d800   active menu, highlights
+   Cream       #fff8e1   page background, cards, form fields
+   Butter      #fff2a8   quote section
+   Mint        #e4f1dc   pickles list section
+   ===================================================================== */
+
+body, #fh5co-container { background: #fff8e1; }
+
+/* ----- Menu bar ----- */
+.fh5co-main-nav { background: #123d1a; }
+.fh5co-main-nav:before, .fh5co-main-nav:after { background: #f8d800; }
+.fh5co-main-nav .fh5co-menu-1 a,
+.fh5co-main-nav .fh5co-menu-2 a,
+.fh5co-main-nav .fh5co-logo a { color: #fff8e1; }
+.fh5co-main-nav .fh5co-menu-1 a:hover,
+.fh5co-main-nav .fh5co-menu-2 a:hover { color: #f8d800; }
+.fh5co-main-nav .fh5co-menu-1 a.active,
+.fh5co-main-nav .fh5co-menu-2 a.active,
+.fh5co-main-nav .fh5co-logo a.active { color: #f8d800; }
+.fh5co-nav-toggle i,
+.fh5co-nav-toggle i::before,
+.fh5co-nav-toggle i::after { background: #123d1a; }
+#fh5co-offcanvas { background: #123d1a; }
+
+/* ----- Sections ----- */
+#fh5co-sayings { background: #fff2a8; }
+#fh5co-sayings .flexslider,
+#fh5co-sayings .flexslider .slides li blockquote p { color: #123d1a; }
+#fh5co-sayings .flexslider .slides li blockquote p.quote-author { color: #208020; }
+
+#fh5co-menus { background: #e4f1dc; }
+#fh5co-menus .fh5co-heading .sub-heading { color: #4d6b52; }
+
+#fh5co-contact { background: #fff8e1; }
+#fh5co-contact .form-control,
+#fh5co-contact .pickle-option { background: #fffdf0; }
+
+#fh5co-events .fh5co-event { background: #fff8e1; }
+#fh5co-featured .fh5co-grid > .fh5co-v-half .fh5co-text { background: #e4f1dc; }
+
+/* remove the white box inside the quote slider */
+#fh5co-sayings .flexslider,
+#fh5co-sayings .flexslider .slides,
+#fh5co-sayings .flexslider .slides li { background: transparent; border: 0; box-shadow: none; }
+
+/* photo sections (Tangy Fruits row, Storage tips): green tint instead of grey/black */
+#fh5co-type > .fh5co-overlay,
+#fh5co-events > .fh5co-overlay,
+#fh5co-about > .fh5co-overlay { background: #0f3a17; opacity: 0.82; }
+#fh5co-type, #fh5co-events { background-color: #14571c; }
+
+/* ---------- Footer: contact box + social icons ---------- */
+#fh5co-footer { padding: 4em 0 3em; text-align: left; }
+#fh5co-footer p { color: #fff8e1; }
+
+.footer-box-c { max-width: 420px; margin: 0 auto 30px; }
+.footer-box-c h3 { color: #f8d800; margin-bottom: 18px; }
+.footer-box-c p { margin: 0 0 10px; }
+.footer-box-c p i { width: 24px; color: #f8d800; text-align: center; }
+.footer-box-c a { color: #fff8e1; }
+.footer-box-c a:hover { color: #f8d800; }
+
+.footer-socials { float: none !important; padding: 0; margin: 0 0 20px; list-style: none; }
+.footer-socials li { display: inline-block; margin: 0 8px; }
+.social-circle-border {
+  width: 44px; height: 44px; line-height: 40px;
+  border: 2px solid #f8d800; border-radius: 50%;
+  text-align: center; color: #f8d800; font-size: 20px;
+  transition: all .3s ease;
+}
+.social-circle-border:hover { background: #f8d800; color: #123d1a; }
+#fh5co-footer .footer-socials a { color: #f8d800; }
+
+/* ---------- Gallery option 1: Fresh Pop ---------- */
+#fh5co-featured .fh5co-bg-img {
+  position: relative;
+  filter: saturate(1.12) contrast(1.04);
+  animation: cj-drift 14s ease-in-out infinite alternate;
+  transition: transform .45s ease, box-shadow .45s ease, filter .45s ease;
+}
+#fh5co-featured .fh5co-grid > .fh5co-v-half:nth-child(even) .fh5co-bg-img { animation-duration: 18s; }
+
+#fh5co-featured .fh5co-bg-img:hover {
+  transform: scale(1.06);
+  z-index: 5;
+  filter: saturate(1.35) contrast(1.08) brightness(1.05);
+  box-shadow: 0 0 0 4px #f8d800, 0 18px 40px rgba(8, 38, 14, .55);
+}
+
+@keyframes cj-drift {
+  from { background-position: 35% 50%; }
+  to   { background-position: 65% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #fh5co-featured .fh5co-bg-img { animation: none; }
+}
+
+/* ---------- Gallery option 2: Taste Reveal ---------- */
+#fh5co-featured .fh5co-bg-img {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  /* same transition as option 1 so both effects work together */
+  transition: transform .45s ease, box-shadow .45s ease, filter .45s ease;
+}
+#fh5co-featured .fh5co-bg-img::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(15, 58, 23, .88) 0%, rgba(15, 58, 23, .25) 55%, transparent 100%);
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+#fh5co-featured .fh5co-bg-img::after {
+  content: "Taste the Craving \2192";
+  position: absolute; left: 0; right: 0; bottom: 18px;
+  text-align: center;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
+  font-size: 20px; letter-spacing: .5px;
+  color: #f8d800;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+#fh5co-featured .fh5co-bg-img:hover { filter: saturate(1.35) contrast(1.08) brightness(1.05); }
+#fh5co-featured .fh5co-bg-img:hover::before { opacity: 1; }
+#fh5co-featured .fh5co-bg-img:hover::after  { opacity: 1; transform: translateY(0); }
+
+/* touch screens: no hover, so keep the label visible */
+@media (hover: none) {
+  #fh5co-featured .fh5co-bg-img::before { opacity: 1; }
+  #fh5co-featured .fh5co-bg-img::after  { opacity: 1; transform: none; }
+}
+
+/* ---------- Pickle list: bigger jars + cards ---------- */
+
+/* category headings get a yellow underline */
+#fh5co-menus .fh5co-food-menu h2 {
+  display: inline-block;
+  border-bottom: 4px solid #f8d800;
+  padding-bottom: 6px;
+  margin-bottom: 26px;
+}
+
+#fh5co-menus .fh5co-food-menu ul { padding: 0; margin: 0; list-style: none; }
+
+/* each pickle = a card */
+#fh5co-menus .fh5co-food-menu ul li {
+  background: #fff8e1;
+  border: 0;
+  border-left: 5px solid #208020;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 0 0 18px 0;
+  box-shadow: 0 4px 14px rgba(18, 61, 26, .12);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+#fh5co-menus .fh5co-food-menu ul li:hover {
+  transform: translateY(-5px);
+  border-left-color: #f8d800;
+  box-shadow: 0 14px 28px rgba(18, 61, 26, .25);
+}
+
+/* image left, text right */
+#fh5co-menus .fh5co-food-menu ul li .fh5co-food-desc {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  float: none;
+  width: 100%;
+}
+#fh5co-menus .fh5co-food-menu ul li .fh5co-food-desc > figure {
+  flex: 0 0 110px;
+  width: 110px;
+  height: 110px;
+  margin: 0;
+  float: none;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+  box-shadow: 0 0 0 3px #f8d800;
+}
+#fh5co-menus .fh5co-food-menu ul li .fh5co-food-desc > figure img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  object-fit: contain;
+  border-radius: 0;
+  cursor: zoom-in;
+  transition: transform .4s ease;
+}
+#fh5co-menus .fh5co-food-menu ul li:hover .fh5co-food-desc > figure img {
+  transform: scale(1.12) rotate(-2deg);
+}
+#fh5co-menus .fh5co-food-menu ul li .fh5co-food-desc > div {
+  flex: 1;
+  width: auto;
+  float: none;
+}
+#fh5co-menus .fh5co-food-menu ul li .fh5co-food-desc > div h3 {
+  color: #123d1a;
+  margin: 0 0 6px;
+}
+#fh5co-menus .fh5co-food-menu ul li .fh5co-food-desc > div p { color: #4a3a2e; }
+
+@media (max-width: 480px) {
+  #fh5co-menus .fh5co-food-menu ul li .fh5co-food-desc > figure {
+    flex-basis: 88px; width: 88px; height: 88px;
+  }
 }

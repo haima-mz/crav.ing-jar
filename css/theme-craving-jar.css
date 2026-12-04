@@ -489,3 +489,25 @@ body, #fh5co-container { background: #fff8e1; }
   #fh5co-menus .fh5co-food-menu ul li { padding: 12px; }
   #fh5co-menus .fh5co-food-menu ul li .fh5co-food-desc { gap: 12px; }
 }
+
+/* Phones: the template hides the logo bar, so show a fixed top bar with the logo */
+@media (max-width: 768px) {
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 66px;
+    background: #123d1a url(../images/CJ_Logo.png) center center / auto 54px no-repeat;
+    border-bottom: 3px solid #f8d800;
+    z-index: 9990;
+    pointer-events: none;
+  }
+  /* hide it while the side menu is open */
+  body.offcanvas-visible::before { display: none; }
+  /* keep the hamburger inside the bar */
+  .fh5co-nav-toggle { top: 14px; }
+}
+
+/* side menu links: brighter cream */
+#fh5co-offcanvas a { color: #fff8e1; }
+#fh5co-offcanvas a:hover, #fh5co-offcanvas a:focus, #fh5co-offcanvas a.active { color: #f8d800; }

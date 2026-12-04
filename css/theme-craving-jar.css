@@ -448,3 +448,44 @@ body, #fh5co-container { background: #fff8e1; }
     flex-basis: 88px; width: 88px; height: 88px;
   }
 }
+
+/* =====================================================================
+   RESPONSIVE FIXES  (phones + tablets)
+   ===================================================================== */
+
+/* Phone menu icon: yellow so it shows on the dark hero photo */
+.fh5co-nav-toggle i,
+.fh5co-nav-toggle i::before,
+.fh5co-nav-toggle i::after,
+.fh5co-nav-toggle.active i::before,
+.fh5co-nav-toggle.active i::after { background: #f8d800; }
+
+/* Tablet (about 600px - 991px): pickle cards in 2 columns */
+@media (min-width: 600px) and (max-width: 991px) {
+  #fh5co-menus .fh5co-food-menu ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  #fh5co-menus .fh5co-food-menu ul li {
+    float: none;
+    margin: 0;
+  }
+}
+
+/* Footer: centre everything on phones and tablets */
+@media (max-width: 991px) {
+  #fh5co-footer { text-align: center; }
+  .footer-box-c { text-align: center; margin-bottom: 36px; }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+  /* gallery: lighter tint + smaller label on touch screens */
+  #fh5co-featured .fh5co-bg-img::before { opacity: .7; }
+  #fh5co-featured .fh5co-bg-img::after  { font-size: 17px; bottom: 12px; }
+
+  /* pickle cards: slightly tighter */
+  #fh5co-menus .fh5co-food-menu ul li { padding: 12px; }
+  #fh5co-menus .fh5co-food-menu ul li .fh5co-food-desc { gap: 12px; }
+}

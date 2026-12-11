@@ -511,3 +511,42 @@ body, #fh5co-container { background: #fff8e1; }
 /* side menu links: brighter cream */
 #fh5co-offcanvas a { color: #fff8e1; }
 #fh5co-offcanvas a:hover, #fh5co-offcanvas a:focus, #fh5co-offcanvas a.active { color: #f8d800; }
+
+
+/* ---------- Pickle prices ---------- */
+.price-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.price-chip {
+  display: inline-block;
+  background: #208020;
+  color: #fff8e1;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(18, 61, 26, .25);
+}
+.price-chip small {
+  font-size: 11px;
+  font-weight: 600;
+  color: #f8d800;
+  margin-right: 3px;
+}
+.price-chip.price-ask {
+  background: transparent;
+  color: #208020;
+  border: 2px dashed #208020;
+  box-shadow: none;
+  padding: 5px 12px;
+}
+@media (max-width: 480px) {
+  .price-chip { font-size: 15px; padding: 6px 12px; }
+  .price-tags { gap: 8px; }
+}
+
+/* order form message */
+#order-status { margin-top: 10px; font-weight: 600; }
+#order-status.ok  { color: #208020; }
+#order-status.err { color: #b3261e; }
+#contact select.form-control, #fh5co-contact select.form-control { background: #fffdf0; }

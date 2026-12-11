@@ -1,8 +1,9 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
+date_default_timezone_set('Asia/Kolkata');
 
-$to   = 'haimakombath8@gmail.com';        // where orders arrive
-$from = 'haimakombath8@gmail.com';          // MUST be an address on your own domain
+$to   = 'cravingjar123@gmail.com';        // orders ALWAYS arrive here
+$from = 'noreply@cravingjar.com';         // address on your own domain
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -29,29 +30,52 @@ if ($name === '' || $phone === '' || count($pickles) === 0) {
 }
 $validEmail = filter_var($email, FILTER_VALIDATE_EMAIL);
 
-$body  = "New order from the Craving Jar website\n\n";
-$body .= "Name:  $name\nPhone: $phone\n";
-if ($validEmail) $body .= "Email: $email\n";
-$body .= "Pack size: " . ($size ?: 'not selected') . "\n\n";
-$body .= "Pickles:\n - " . implode("\n - ", $pickles) . "\n\n";
-$body .= "Message:\n" . ($message ?: '-') . "\n";
+$list = '';
+foreach ($pickles as $i => $p) { $list .= '  ' . ($i + 1) . '. ' . $p . "\n"; }
 
-$headers  = "From: Craving Jar <$from>\r\n";
-if ($validEmail) $headers .= "Reply-To: $email\r\n";
+/* ---------- 1) Order request to Craving Jar ---------- */
+$body  = "ORDER REQUEST - Craving Jar Website\n";
+$body .= "Received: " . date('d M Y, h:i A') . "\n";
+$body .= "------------------------------------------\n\n";
+$body .= "CUSTOMER DETAILS\n";
+$body .= "  Name:               $name\n";
+$body .= "  Phone / WhatsApp:   $phone\n";
+$body .= "  Email:              " . ($validEmail ? $email : 'Not given') . "\n\n";
+$body .= "ORDER REQUESTED\n";
+$body .= $list;
+$body .= "  Pack size:          " . ($size ?: 'Not selected') . "\n\n";
+$body .= "CUSTOMER NOTE\n";
+$body .= "  " . ($message ?: 'No additional note') . "\n\n";
+$body .= "------------------------------------------\n";
+$body .= "Please contact the customer to confirm availability, price and delivery.\n";
+
+$headers  = "From: Craving Jar Website <$from>\r\n";
+if ($validEmail) $headers .= "Reply-To: $name <$email>\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
-$subject = mb_encode_mimeheader("New order from $name", 'UTF-8');
+$subject = mb_encode_mimeheader("Order Request: $name (" . count($pickles) . " item" . (count($pickles) > 1 ? 's' : '') . ")", 'UTF-8');
 $sent = mail($to, $subject, $body, $headers);
 
-// confirmation copy to the customer
+/* ---------- 2) Confirmation copy to the customer ---------- */
 if ($sent && $validEmail) {
-    $copy  = "Hi $name,\n\nThank you for your order request at Craving Jar. We will contact you shortly on $phone.\n\n";
-    $copy .= "Your request:\n - " . implode("\n - ", $pickles) . "\nPack size: " . ($size ?: 'not selected') . "\n\n";
-    $copy .= "Small Jar. Big Cravings.\nCraving Jar, West Chalakudy\n+91 80860 90274";
-    mail($email, mb_encode_mimeheader('Your Craving Jar order request', 'UTF-8'), $copy,
-         "From: Craving Jar <$from>\r\nContent-Type: text/plain; charset=UTF-8\r\n");
+    $copy  = "Hi $name,\n\n";
+    $copy .= "Thank you for choosing Craving Jar! We have received your order request:\n\n";
+    $copy .= $list;
+    $copy .= "  Pack size: " . ($size ?: 'Not selected') . "\n";
+    if ($message !== '') $copy .= "  Your note: $message\n";
+    $copy .= "\nOur team will contact you shortly on $phone to confirm availability, price and delivery.\n\n";
+    $copy .= "Open the Jar. Unleash the Craving.\n";
+    $copy .= "Craving Jar, West Chalakudy, Thrissur, Kerala\n";
+    $copy .= "+91 80860 90274  |  cravingjar123@gmail.com\n";
+
+    $copyHeaders  = "From: Craving Jar <$from>\r\n";
+    $copyHeaders .= "Reply-To: $to\r\n";
+    $copyHeaders .= "Content-Type: text/plain; charset=UTF-8\r\n";
+
+    mail($email, mb_encode_mimeheader('We received your Craving Jar order request', 'UTF-8'), $copy, $copyHeaders);
 }
 
+/* ---------- Reply to the web page (only ONE echo) ---------- */
 echo json_encode($sent
     ? ['ok' => true]
-    : ['ok' => false, 'error' => 'Sorry, the message could not be sent. Please call or WhatsApp us.']);
+    : ['ok' => false, 'error' => 'Sorry, the request could not be sent. Please call or WhatsApp us on +91 80860 90274.']);

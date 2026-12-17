@@ -550,3 +550,236 @@ body, #fh5co-container { background: #fff8e1; }
 #order-status.ok  { color: #208020; }
 #order-status.err { color: #b3261e; }
 #contact select.form-control, #fh5co-contact select.form-control { background: #fffdf0; }
+
+/* Show the whole Pickles.png instead of cropping it */
+#fh5co-about .fh5co-bg {
+  background-size: contain;          /* whole image visible */
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-color: #e6e6e6;         /* should match the image's own grey backdrop */
+}
+
+/* tablet / phone: let the box follow the image's shape */
+@media screen and (max-width: 1200px) {
+  #fh5co-about .fh5co-bg {
+    min-height: 0;
+    aspect-ratio: 3 / 2;             /* replace with your image's width / height */
+  }
+}
+
+/* ---------- Storage & care: 4 cards ---------- */
+.storage-row { display: flex; flex-wrap: wrap; }
+.storage-row:before, .storage-row:after { display: none; }       /* Bootstrap clearfix breaks flex */
+.storage-row > [class*="col-"] { display: flex; }
+
+#fh5co-events .fh5co-event {
+  width: 100%;
+  padding: 36px 22px;
+  margin-bottom: 30px;
+}
+#fh5co-events .fh5co-event h3 { font-size: 22px; line-height: 1.25; }
+
+/* highlight the dry-spoon tip */
+#fh5co-events .fh5co-event.fh5co-tip { border-top: 5px solid #f8d800; }
+
+@media (max-width: 768px) {
+  .storage-row > [class*="col-"] { display: block; }
+  #fh5co-events .fh5co-event { padding: 30px 20px; margin-bottom: 20px; }
+}
+
+/* =====================================================================
+   FOOTER REDESIGN  (3 columns + bottom bar)
+   ===================================================================== */
+#fh5co-footer { padding: 60px 0 0; text-align: left; background: #0f3016; }
+#fh5co-footer h3 {
+  color: #f8d800;
+  font-size: 22px;
+  margin: 0 0 20px;
+  padding-bottom: 10px;
+  position: relative;
+}
+#fh5co-footer h3:after {                       /* small yellow underline */
+  content: "";
+  position: absolute; left: 0; bottom: 0;
+  width: 40px; height: 3px; background: #f8d800;
+}
+#fh5co-footer p { color: #fff8e1; margin: 0 0 10px; }
+#fh5co-footer a { color: #fff8e1; transition: color .25s ease; }
+#fh5co-footer a:hover { color: #f8d800; text-decoration: none; }
+
+/* column 1: brand */
+.cj-footer-logo { height: 90px; width: auto; margin-bottom: 14px; }
+.cj-footer-brand p { line-height: 1.7; }
+.cj-footer-brand .footer-socials { float: none !important; padding: 0; margin: 18px 0 0; list-style: none; }
+.cj-footer-brand .footer-socials li { display: inline-block; margin: 0 12px 0 0; }
+
+/* column 2: links */
+.cj-footer-links ul { list-style: none; padding: 0; margin: 0; }
+.cj-footer-links li { margin-bottom: 10px; }
+.cj-footer-links li a:before { content: "\203A"; color: #f8d800; margin-right: 8px; }
+
+/* column 3: contact */
+.footer-box-c { max-width: none; margin: 0; }
+.footer-box-c p { display: flex; align-items: flex-start; }
+.footer-box-c p i { flex: 0 0 28px; width: 28px; color: #f8d800; text-align: left; line-height: 1.8; }
+.footer-box-c a { color: #fff8e1; }
+
+/* bottom bar */
+.cj-footer-bottom {
+  margin-top: 40px;
+  border-top: 1px solid rgba(248, 216, 0, .35);
+  padding: 18px 0;
+}
+.cj-footer-bottom p { margin: 0; font-size: 14px; }
+.cj-footer-top { text-align: right; }
+.cj-footer-top a { color: #f8d800; font-weight: 600; }
+
+/* tablet + phone */
+@media (max-width: 991px) {
+  #fh5co-footer { text-align: left; padding-top: 44px; }
+  .cj-footer-main > [class*="col-"] { margin-bottom: 30px; }
+}
+@media (max-width: 767px) {
+  #fh5co-footer { text-align: center; }
+  #fh5co-footer h3:after { left: 50%; margin-left: -20px; }
+  .cj-footer-brand .footer-socials li { margin: 0 6px; }
+  .cj-footer-links li a:before { display: none; }
+  .footer-box-c p { justify-content: center; }
+  .footer-box-c p i { flex: 0 0 auto; width: auto; margin-right: 8px; }
+  .cj-footer-top { text-align: center; margin-top: 8px; }
+  .cj-footer-bottom { margin-top: 10px; }
+}
+
+/* =====================================================================
+   BROCHURE LOOK  (lime accent, waves, category colours, icons, strip)
+   Lime #8dc63f   Crimson #b3203a   Coral #fde3da   Sage #d9e8c4
+   ===================================================================== */
+
+/* ---------- Halal badge (Beef + Chicken) ---------- */
+.halal-badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
+  padding: 3px 9px;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #208020;
+  background: #fff8e1;
+  border: 1.5px solid #208020;
+  border-radius: 10px;
+}
+.halal-badge:before { content: "\2713\00a0"; }
+
+/* ---------- "A World Full of Flavours" banner ---------- */
+.cj-world { margin-top: 50px; }
+.cj-world h3 { color: #f8d800; font-size: 34px; margin: 0 0 10px; }
+.cj-world p  { color: #fff8e1; font-size: 18px; margin: 0; }
+
+/* ---------- Feature icons in the "Special Jar" tiles ---------- */
+.cj-feat-icon {
+  display: block;
+  width: 54px; height: 54px; line-height: 50px;
+  margin: 0 auto 12px;
+  border: 2px solid #208020;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 24px;
+  color: #208020;
+}
+
+/* ---------- Script accent: "Meet Your" ---------- */
+.cj-script {
+  display: block;
+  font-family: "Kaushan Script", "Brush Script MT", cursive;
+  font-weight: 400;
+  font-size: .62em;
+  line-height: 1.1;
+  color: #b3203a;
+}
+
+/* ---------- Colour by category ---------- */
+#fh5co-menus .fh5co-food-menu.cj-meat,
+#fh5co-menus .fh5co-food-menu.cj-veg { border-radius: 20px; padding: 22px 10px 4px; }
+
+#fh5co-menus .fh5co-food-menu.cj-meat { background: #fde3da; }
+#fh5co-menus .fh5co-food-menu.cj-meat h2 { color: #b3203a; border-bottom-color: #b3203a; }
+#fh5co-menus .fh5co-food-menu.cj-meat ul li { background: #fff4ef; border-left-color: #b3203a; }
+#fh5co-menus .fh5co-food-menu.cj-meat ul li:hover { border-left-color: #ff8c69; }
+#fh5co-menus .fh5co-food-menu.cj-meat .fh5co-food-desc > div h3 { color: #8f1a2f; }
+#fh5co-menus .fh5co-food-menu.cj-meat .price-chip { background: #b3203a; }
+#fh5co-menus .fh5co-food-menu.cj-meat .price-chip small { color: #ffd9cc; }
+
+#fh5co-menus .fh5co-food-menu.cj-veg { background: #d9e8c4; }
+#fh5co-menus .fh5co-food-menu.cj-veg ul li { border-left-color: #8dc63f; }
+#fh5co-menus .fh5co-food-menu.cj-veg ul li:hover { border-left-color: #f8d800; }
+
+/* ---------- Food doodle pattern behind the pickle list ---------- */
+#fh5co-menus {
+  background-color: #e4f1dc;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='%23208020' stroke-opacity='.13' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='50' cy='50' r='26'/%3E%3Ccircle cx='50' cy='50' r='19'/%3E%3Cpath d='M50 31v38M33.5 40.5l33 19M33.5 59.5l33-19'/%3E%3Cpath d='M140 30C170 18 202 40 192 82C188 96 177 92 179 80C183 56 162 48 140 46Z'/%3E%3Cpath d='M140 30l-9-9'/%3E%3Cpath d='M62 152C42 162 40 192 62 202C82 212 102 202 102 190C110 170 82 140 62 152Z'/%3E%3Cpath d='M74 152l4-14'/%3E%3Cpath d='M172 164C202 142 224 172 204 202C184 212 162 192 172 164Z'/%3E%3Cpath d='M174 166L200 200'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/* ---------- Lime accent ---------- */
+.fh5co-heading .heading:after { background: #8dc63f; }
+#fh5co-menus .fh5co-heading .heading:after { background: #8dc63f; }
+.fh5co-main-nav { border-bottom-color: #8dc63f; }
+
+/* ---------- Wavy section edges ---------- */
+#fh5co-sayings, #fh5co-featured, #fh5co-type, #fh5co-menus,
+#fh5co-events, #fh5co-contact, #fh5co-footer { position: relative; }
+
+#fh5co-sayings::before, #fh5co-featured::before, #fh5co-type::before,
+#fh5co-menus::before, #fh5co-events::before, #fh5co-contact::before,
+#fh5co-footer::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: -39px;
+  height: 40px;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: 12;
+  pointer-events: none;
+}
+/* each wave is drawn in the colour of the section it belongs to */
+#fh5co-sayings::before  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C120 4 240 4 360 20S600 36 720 20S960 4 1080 20S1320 36 1440 20V40H0Z' fill='%23fff2a8'/%3E%3C/svg%3E"); }
+#fh5co-featured::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C120 4 240 4 360 20S600 36 720 20S960 4 1080 20S1320 36 1440 20V40H0Z' fill='%2314571c'/%3E%3C/svg%3E"); }
+#fh5co-type::before     { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C120 4 240 4 360 20S600 36 720 20S960 4 1080 20S1320 36 1440 20V40H0Z' fill='%231a4a22'/%3E%3C/svg%3E"); }
+#fh5co-menus::before    { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C120 4 240 4 360 20S600 36 720 20S960 4 1080 20S1320 36 1440 20V40H0Z' fill='%23e4f1dc'/%3E%3C/svg%3E"); }
+#fh5co-events::before   { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C120 4 240 4 360 20S600 36 720 20S960 4 1080 20S1320 36 1440 20V40H0Z' fill='%231a4a22'/%3E%3C/svg%3E"); }
+#fh5co-contact::before  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C120 4 240 4 360 20S600 36 720 20S960 4 1080 20S1320 36 1440 20V40H0Z' fill='%23fff8e1'/%3E%3C/svg%3E"); }
+#fh5co-footer::before   { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C120 4 240 4 360 20S600 36 720 20S960 4 1080 20S1320 36 1440 20V40H0Z' fill='%230f3016'/%3E%3C/svg%3E"); }
+
+
+/* ---------- Photo strip at the end of the storage section ---------- */
+#fh5co-events { padding-bottom: 0; }
+.cj-strip { display: flex; margin: 50px 0; position: relative; z-index: 11; }
+.cj-strip-panel { flex: 1; padding: 14px; }          /* coloured frame */
+.cj-strip-panel img {
+  display: block;
+  width: 100%; height: 230px;
+  object-fit: contain;
+  background: #000;
+  border-radius: 14px;
+}
+.cj-strip-panel.p1 { background: #6dbb2a; }
+.cj-strip-panel.p2 { background: #a9c957; }
+.cj-strip-panel.p3 { background: #ffb199; }
+.cj-strip-panel.p4 { background: #a8dde8; }
+@media (max-width: 600px) {
+  .cj-strip { flex-wrap: wrap; }
+  .cj-strip-panel { flex: 0 0 50%; padding: 10px; }
+  .cj-strip-panel img { height: 150px; }
+}
+
+/* desktop: slightly smaller jars inside the coloured panels so both price chips stay on one line */
+@media (min-width: 992px) {
+  #fh5co-menus .fh5co-food-menu.cj-meat .fh5co-food-desc > figure,
+  #fh5co-menus .fh5co-food-menu.cj-veg  .fh5co-food-desc > figure {
+    flex: 0 0 96px; width: 96px; height: 96px;
+  }
+}
